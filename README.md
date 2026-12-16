@@ -29,10 +29,6 @@ Try it live: **[glyph-studio-vercel.vercel.app](https://glyph-studio-vercel.verc
   <img src="docs/studio-preview-cyber.webp" alt="GLYPH Studio homepage with the cyber theme: hero, drop zone and eight converter cards" width="100%">
 </p>
 
-<p align="center">
-  <img src="docs/studio-preview.png" alt="GLYPH Studio homepage showing the eight image converters with live previews" width="100%">
-</p>
-
 > GLYPH Studio is a local-first creative app under active development. Created and produced by [Muhammad Qaid Uqail (@qaid-u)](https://github.com/qaid-u). The name is a working name; no trademark registration or clearance is claimed.
 
 ## ✨ Features
