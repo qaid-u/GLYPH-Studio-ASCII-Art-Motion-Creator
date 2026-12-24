@@ -1,10 +1,18 @@
 # GLYPH Studio — Development Status
 
+## Saved projects restored — 2026-12-24
+
+- The ASCII editor and all seven converters again have a Projects panel: a named project, Save (creates a record, then updates it; also Ctrl/Cmd+S), and a list with Open, Duplicate and Delete (with confirmation). Records keep the source image, settings, subject mask and background-removal choices. Older records open with current defaults for missing settings and are not rewritten by opening them.
+- Autosave runs 1.2 s after an edit, only for a project that was saved or opened, and is flushed when switching projects, choosing a new image or leaving the page. It never recreates a deleted record. Choosing a new image starts a new, unsaved project. "Reset edits" on an open converter project is an edit and is autosaved.
+- If two tabs have the same project open, the last write wins.
+- Limitations: a save that fails while the page is closing cannot be reported; there is no unified project browser or cloud storage.
+- Verification: lint, typecheck, 43 unit tests, build and 5 offline/security tests passed. Browser suite (installed Edge): 71 of 79 passed; the 8 failures are the WebM decode tests that also fail on `main` on this machine. Not tested on other browsers, physical devices or a really full disk (the storage-full case is simulated).
+
 ## Project backup and import — 2026-12-24
 
 - Added a Project backup panel on the homepage. Export downloads every project saved in this browser's IndexedDB (ASCII and converter, including source images and masks) as one versioned JSON file; Import adds them back.
 - Imported files are validated (app marker, version, field types, PNG/JPEG/WebP images up to 20 MB, mask dimensions, up to 500 projects and 200 MB). A colliding id gets a new id, and existing records are never overwritten.
-- Limitation: project save and list controls are still removed from the editors, so imported projects cannot be opened in the interface. Backups currently preserve and move legacy records only.
+- Imported projects are listed in the editor that made them; the panel links to those editors after an import.
 - Verification: lint, typecheck, 43 unit tests, 4 monitor tests, build, and 5 offline/security tests passed. Browser suite (installed Edge): 47 of 56 passed on the first run, including the new backup test. Eight WebM decode tests failed and fail the same way on `main` on this machine; one one-bit PNG export timeout passed 3 of 3 on rerun. Not tested on other browsers or mobile devices, or with very large backups.
 
 ## Visible converter controls and reset — 2026-11-11
@@ -111,7 +119,7 @@
 - Verification: basic lint, TypeScript, build, 26 unit tests, 28 Edge browser tests and offline check passed. Seven browser tests verify that representative detailed controls change the rendered image; no claim of exclusivity versus other products.
 - Remaining limitations: effects are procedural and not a complete implementation of every earlier requested parameter. CRT channel processing and model processing can be expensive on slower devices; broader browser, mobile and accessibility testing is needed. Vercel deployment outcome is reported separately from source checks.
 
-## Latest update — 2026-11-11
+## Project controls removed — 2026-11-11 (reversed on 2026-12-24)
 
 - Removed local project-saving, autosave, and project-list controls from the ASCII editor and all converter workspaces. Existing IndexedDB records are deliberately left untouched; they are not currently accessible through the interface.
 - Detailed ASCII and converter controls are collapsed by default. PNG exports from the seven image converters now render from the source at up to 2048 px on the longest edge and four megapixels; one-bit detail can be increased to 1200 samples across, and receipts render at 1200 px paper width while preserving the image aspect ratio. Blob analysis now fits within a 320 × 320 grid, including extreme portrait images.

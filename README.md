@@ -96,7 +96,7 @@ vercel.json Deployment headers and configuration
 
 ## 🔒 Limitations and security
 
-GLYPH Studio is a **working prototype**, not a finished production release. Subject detection is probabilistic, and mask refinement requires pointer or touch input. Mobile behavior, accessibility, offline installation, and exports need broader testing across devices and browsers. Project-saving controls are not currently available; project data from earlier versions remains in the browser until removed.
+GLYPH Studio is a **working prototype**, not a finished production release. Subject detection is probabilistic, and mask refinement requires pointer or touch input. Mobile behavior, accessibility, offline installation, and exports need broader testing across devices and browsers. Projects are saved only in this browser; clearing browser data removes them, so keep a backup from the homepage.
 
 The service worker caches the app shell; the subject-detection model and WebAssembly runtime are cached after first use, which requires a connection. The deployed app uses security headers and Vercel firewall protections, but browser-delivered code and public assets can still be inspected or copied. Optional Telegram firewall notifications require separate setup and are **disabled until configured and tested**; see [Security and performance](docs/security-and-performance.md).
 

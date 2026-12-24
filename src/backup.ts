@@ -12,7 +12,7 @@ const FIELDS: Record<string, 'string' | 'number' | 'boolean' | 'object'> = {
   id: 'string', name: 'string', updatedAt: 'number', filename: 'string', settings: 'object',
   motion: 'object', removeBackground: 'boolean', removalMethod: 'string', tolerance: 'number',
   subjectThreshold: 'number', transparentPng: 'boolean', fps: 'number', aspect: 'string', fit: 'string',
-  filenameOutput: 'string', pngScale: 'number', videoSize: 'number', edgeStrength: 'number',
+  filenameOutput: 'string', pngScale: 'number', videoSize: 'number', edgeStrength: 'number', loop: 'boolean',
   converterType: 'string', type: 'string', duration: 'number',
 };
 
