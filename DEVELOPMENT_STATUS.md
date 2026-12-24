@@ -1,5 +1,12 @@
 # GLYPH Studio — Development Status
 
+## Project backup and import — 2026-12-24
+
+- Added a Project backup panel on the homepage. Export downloads every project saved in this browser's IndexedDB (ASCII and converter, including source images and masks) as one versioned JSON file; Import adds them back.
+- Imported files are validated (app marker, version, field types, PNG/JPEG/WebP images up to 20 MB, mask dimensions, up to 500 projects and 200 MB). A colliding id gets a new id, and existing records are never overwritten.
+- Limitation: project save and list controls are still removed from the editors, so imported projects cannot be opened in the interface. Backups currently preserve and move legacy records only.
+- Verification: lint, typecheck, 43 unit tests, 4 monitor tests, build, and 5 offline/security tests passed. Browser suite (installed Edge): 47 of 56 passed on the first run, including the new backup test. Eight WebM decode tests failed and fail the same way on `main` on this machine; one one-bit PNG export timeout passed 3 of 3 on rerun. Not tested on other browsers or mobile devices, or with very large backups.
+
 ## Visible converter controls and reset — 2026-11-11
 
 - Removed the Detailed editing controls and Advanced settings disclosures in all seven converters. Their controls are visible directly. Added a prominent Reset edits action that restores converter defaults, transforms, background-removal and playback settings while keeping the loaded image.
@@ -135,13 +142,13 @@ Repository state: Working prototype; further device testing needed.
 - Test install, update, offline inference and exports across mobile and non-Edge browsers; offline test checks cached model fetch, not full inference or installed-app lifecycle.
 - Background detection is probabilistic; mask brushes currently support pointer/touch input and need a keyboard-accessible alternative. Source comparison is a small original preview, not a synchronized side-by-side editor.
 - Advanced controls are not yet collapsed into a separate beginner mode; separate final-output preview and additional output dimensions may improve export UX. GIF caps its longest edge at 640 px; WebM records in real time.
-- Add project backup/import and richer quota/recovery handling. Explicit created-at metadata and schema migrations are not yet implemented.
+- Project backup/import exists (2026-12-24); richer quota/recovery handling does not. Explicit created-at metadata and schema migrations are not yet implemented.
 - Assess dev-dependency audit advisories, mobile accessibility, crop/mask alignment across aspect ratios, and expanded performance testing before public release.
 
 ## Next tasks
 1. Resolve development dependency advisories and broaden device/accessibility testing.
 2. Add keyboard-friendly mask correction, stronger before/after comparison, and clearer beginner/advanced modes.
-3. Add local project backup/import and test offline model inference and installation on mobile.
+3. Test offline model inference and installation on mobile (local project backup/import was added on 2026-12-24).
 
 ## Independent image converters — 2026-11-11
 
